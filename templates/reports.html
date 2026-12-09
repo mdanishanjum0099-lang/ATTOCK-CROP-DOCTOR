@@ -1,0 +1,468 @@
+
+{% extends "base.html" %}
+
+{% block title %}Farmer Case Reports | Attock Crop Doctor{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <div>
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            SHARE A FIELD OBSERVATION
+        </div>
+
+        <h1>Report a crop concern.</h1>
+        <p>Share a few details about what you are seeing in your field.</p>
+    </div>
+
+    <span class="demo-badge">FARMER REPORTS</span>
+</section>
+
+<section class="report-layout">
+
+    <div class="panel report-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="step-label">FARMER CASE REPORT</span>
+                <h2>Tell us what's happening</h2>
+            </div>
+
+            <span class="panel-icon">✎</span>
+        </div>
+
+        {% if success_message %}
+            <div class="form-feedback success-message" role="status">
+                {{ success_message }}
+            </div>
+        {% endif %}
+
+        {% if error_message %}
+            <div class="form-feedback error-message" role="alert">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <form
+            id="report-form"
+            action="{{ url_for('reports') }}"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div class="form-field">
+                <label for="farmer-name">
+                    Farmer name <span class="optional">(optional)</span>
+                </label>
+
+                <input
+                    id="farmer-name"
+                    name="farmer_name"
+                    type="text"
+                    maxlength="100"
+                    placeholder="Your name"
+                >
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-field">
+                    <label for="report-crop">
+                        Crop <span class="required">*</span>
+                    </label>
+
+                    <select id="report-crop" name="crop" required>
+                        <option value="">Select a crop</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="maize">Maize</option>
+                        <option value="groundnut">Groundnut</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="tehsil">
+                        Tehsil <span class="required">*</span>
+                    </label>
+
+                    <select id="tehsil" name="tehsil" required>
+                        <option value="">Select tehsil</option>
+                        <option>Attock</option>
+                        <option>Fateh Jang</option>
+                        <option>Hazro</option>
+                        <option>Hassan Abdal</option>
+                        <option>Jand</option>
+                        <option>Pindigheb</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-field">
+                <label for="disease">
+                    Disease or concern
+                    <span class="optional">(optional)</span>
+                </label>
+
+                <input
+                    id="disease"
+                    name="disease"
+                    type="text"
+                    maxlength="150"
+                    placeholder="If known"
+                >
+            </div>
+
+            <div class="form-field">
+
+                <label for="report-image">
+                    Add a crop image
+                    <span class="optional">(optional)</span>
+                </label>
+
+                <label class="file-input">
+                    <span id="report-file-name">
+                        Choose an image from your device
+                    </span>
+
+                    <input
+                        id="report-image"
+                        name="image"
+                        type="file"
+                        accept=".jpg,.jpeg,.png,.webp"
+                    >
+
+                    <b>Browse</b>
+                </label>
+
+                <small class="field-hint">
+                    Maximum image size: 5 MB. JPG, PNG and WEBP supported.
+                </small>
+
+            </div>
+
+            <div class="form-field">
+
+                <label for="description">
+                    Describe what you noticed
+                    <span class="required">*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="When did you first notice the change? What does it look like?"
+                    required
+                ></textarea>
+
+            </div>
+
+            <div class="form-bottom">
+
+                <button class="button button-primary" type="submit">
+                    Submit report <span>↗</span>
+                </button>
+
+                <span class="form-privacy">
+                    Your report will be saved in the system database.
+                </span>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <aside class="report-aside">
+
+        <div class="aside-illustration">🌱</div>
+
+        <span class="eyebrow">A LITTLE CONTEXT HELPS</span>
+
+        <h3>Help us understand the field.</h3>
+
+        <p>
+            When you report a concern, notes about when it started
+            and which part of the plant is affected can help an expert
+            follow up.
+        </p>
+
+        <div class="report-aside-note">
+            <span>ⓘ</span>
+            Farmer reports are stored in the local project database.
+        </div>
+
+    </aside>
+
+</section>
+
+
+<!-- SAVED FARMER REPORTS -->
+
+<section class="panel tehsil-table-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="step-label">SAVED RECORDS</span>
+            <h2>Recent farmer reports</h2>
+        </div>
+
+        <span class="demo-badge">
+            {{ reports|length }} REPORTS
+        </span>
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>FARMER</th>
+                    <th>CROP</th>
+                    <th>TEHSIL</th>
+                    <th>CONCERN</th>
+                    <th>IMAGE</th>
+                    <th>DESCRIPTION</th>
+                    <th>STATUS</th>
+                    <th>DATE</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for report in reports %}
+
+                    <tr>
+
+                        <td>{{ report.id }}</td>
+
+                        <td>
+                            {{ report.farmer_name or 'Anonymous' }}
+                        </td>
+
+                        <td>{{ report.crop|title }}</td>
+
+                        <td>{{ report.tehsil }}</td>
+
+                        <td>
+                            {{ report.disease or 'Not specified' }}
+                        </td>
+
+                        <td>
+                            {% if report.image_filename %}
+
+                                <a
+                                    href="{{ url_for('report_image', filename=report.image_filename) }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title="Open full image"
+                                >
+                                    <img
+                                        src="{{ url_for('report_image', filename=report.image_filename) }}"
+                                        alt="Farmer uploaded crop image"
+                                        loading="lazy"
+                                        style="width: 85px; height: 75px; object-fit: cover; border-radius: 8px; cursor: pointer;"
+                                    >
+                                </a>
+
+                            {% else %}
+
+                                <span class="muted-copy">
+                                    No image
+                                </span>
+
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ report.description }}
+                        </td>
+
+                        <!-- REPORT STATUS -->
+
+                        <td>
+
+                            <form
+                                class="report-status-form"
+                                action="{{ url_for('update_report_status', report_id=report.id) }}"
+                                method="POST"
+                            >
+
+                                <select
+                                    class="report-status-select"
+                                    name="status"
+                                    required
+                                >
+
+                                    <option
+                                        value="Pending"
+                                        {% if report.status == 'Pending' %}selected{% endif %}
+                                    >
+                                        Pending
+                                    </option>
+
+                                    <option
+                                        value="Under Review"
+                                        {% if report.status == 'Under Review' %}selected{% endif %}
+                                    >
+                                        Under Review
+                                    </option>
+
+                                    <option
+                                        value="Resolved"
+                                        {% if report.status == 'Resolved' %}selected{% endif %}
+                                    >
+                                        Resolved
+                                    </option>
+
+                                </select>
+
+                                <button
+                                    type="submit"
+                                    class="report-status-button"
+                                >
+                                    Update <span>↗</span>
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        <td>{{ report.submitted_at }}</td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="9">
+                            No farmer reports submitted yet.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="table-footnote">
+        Reports and uploaded images are retrieved from the project database and upload folder.
+    </p>
+
+</section>
+
+
+<!-- PREMIUM STATUS CONTROL STYLING -->
+
+<style>
+
+.report-status-form {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 205px;
+}
+
+.report-status-select {
+    min-width: 125px;
+    height: 43px;
+    padding: 0 30px 0 12px;
+    border: 1px solid #e4e5dc;
+    border-radius: 9px;
+    background-color: #fbfaf6;
+    color: #234637;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.report-status-select:hover {
+    border-color: #9caf9f;
+}
+
+.report-status-select:focus {
+    border-color: #285743;
+    box-shadow: 0 0 0 3px rgba(40, 87, 67, 0.10);
+}
+
+.report-status-button {
+    min-height: 43px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 9px;
+    background: #194632;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(25, 70, 50, 0.12);
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.report-status-button span {
+    margin-left: 5px;
+}
+
+.report-status-button:hover {
+    background: #286044;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(25, 70, 50, 0.18);
+}
+
+.report-status-button:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+
+    .report-status-form {
+        min-width: 190px;
+        flex-wrap: wrap;
+    }
+
+}
+
+</style>
+
+
+<!-- IMAGE FILE NAME SCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const imageInput = document.getElementById("report-image");
+    const fileName = document.getElementById("report-file-name");
+
+    if (imageInput && fileName) {
+
+        imageInput.addEventListener("change", function () {
+
+            if (this.files.length > 0) {
+                fileName.textContent = this.files[0].name;
+            } else {
+                fileName.textContent = "Choose an image from your device";
+            }
+
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}

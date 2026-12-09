@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d2d">
+  <meta name="description" content="Attock Crop Doctor — a farmer-friendly crop health interface for Attock, Pakistan.">
+  <title>{% block title %}Attock Crop Doctor{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Attock Crop Doctor home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M25.8 5.2C16 5.2 8.7 8.5 7.2 15c-.8 3.6 1.5 6.3 4.8 6.3 5.5 0 9.6-6.1 11.1-11.7-3.8 6.5-8.3 10.1-13.6 12.1M8.2 26c2.4-5.8 7.1-10.4 13.1-13.1" /></svg>
+      </span>
+      <span class="brand-copy"><strong>Attock<span>Crop Doctor</span></strong><small>GROW WITH CONFIDENCE</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+      <a class="{% if request.endpoint == 'detection' %}active{% endif %}" href="{{ url_for('detection') }}">Detect disease</a>
+      <a class="{% if request.endpoint == 'advisory' %}active{% endif %}" href="{{ url_for('advisory') }}">Advisory</a>
+      <a class="{% if request.endpoint == 'weather' %}active{% endif %}" href="{{ url_for('weather') }}">Weather &amp; risk</a>
+      <a class="{% if request.endpoint == 'reports' %}active{% endif %}" href="{{ url_for('reports') }}">Case reports</a>
+      <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+    </nav>
+    <a class="header-cta" href="{{ url_for('detection') }}"><span class="cta-leaf">↗</span> Check a crop</a>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="{{ url_for('home') }}">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M25.8 5.2C16 5.2 8.7 8.5 7.2 15c-.8 3.6 1.5 6.3 4.8 6.3 5.5 0 9.6-6.1 11.1-11.7-3.8 6.5-8.3 10.1-13.6 12.1M8.2 26c2.4-5.8 7.1-10.4 13.1-13.1" /></svg></span>
+      <span class="brand-copy"><strong>Attock<span>Crop Doctor</span></strong></span>
+    </a>
+    <p>Thoughtful crop care, rooted in Attock.</p>
+    <span class="footer-note">Stage 1 · Frontend prototype</span>
+  </footer>
+</body>
+</html>

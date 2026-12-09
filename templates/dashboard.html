@@ -1,0 +1,231 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Attock Crop Doctor{% endblock %}
+
+{% block content %}
+
+<section class="page-intro dashboard-intro">
+    <div>
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            OVERVIEW
+            <span class="crumb-divider">/</span>
+            ADMIN DASHBOARD
+        </div>
+
+        <h1>Attock at a glance.</h1>
+        <p>Live crop disease detection statistics from the system database.</p>
+    </div>
+
+    <span class="demo-badge">LIVE DATABASE</span>
+</section>
+
+<section class="dashboard-stats">
+
+    <article class="stat-card panel">
+        <span class="stat-card-icon green-icon">▤</span>
+        <span class="metric-label">TOTAL REPORTS</span>
+        <strong>{{ dashboard.total }}</strong>
+        <span class="stat-change">Recorded AI detections</span>
+    </article>
+
+    <article class="stat-card panel">
+        <span class="stat-card-icon yellow-icon">◎</span>
+        <span class="metric-label">CROPS COVERED</span>
+        <strong>{{ dashboard.crop_stats|length }}</strong>
+        <span class="stat-change">Crops with recorded detections</span>
+    </article>
+
+    <article class="stat-card panel">
+        <span class="stat-card-icon sage-icon">⌖</span>
+        <span class="metric-label">HEALTHY DETECTIONS</span>
+        <strong>{{ dashboard.healthy }}</strong>
+        <span class="stat-change">Healthy crop predictions</span>
+    </article>
+
+    <article class="stat-card panel">
+        <span class="stat-card-icon peach-icon">◷</span>
+        <span class="metric-label">THIS MONTH</span>
+        <strong>{{ dashboard.monthly }}</strong>
+        <span class="stat-change">Detections recorded this month</span>
+    </article>
+
+</section>
+
+<section class="dashboard-grid">
+
+    <article class="panel crop-stats-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="step-label">LIVE BREAKDOWN</span>
+                <h2>Crop-wise reports</h2>
+            </div>
+        </div>
+
+        <p class="muted-copy">
+            Distribution based on actual database records
+        </p>
+
+        {% if dashboard.crop_stats %}
+
+            {% for item in dashboard.crop_stats %}
+
+                {% set percentage = ((item.total / dashboard.total) * 100)|round(1) if dashboard.total else 0 %}
+
+                <div class="crop-stat-row">
+
+                    <span>
+                        {% if item.crop|lower == 'wheat' %}
+                            🌾
+                        {% elif item.crop|lower == 'maize' %}
+                            🌽
+                        {% else %}
+                            🥜
+                        {% endif %}
+                    </span>
+
+                    <div>
+                        <div class="crop-stat-label">
+                            <strong>{{ item.crop|title }}</strong>
+                            <small>{{ percentage }}%</small>
+                        </div>
+
+                        <div class="mini-track">
+                            <i style="width: {{ percentage }}%"></i>
+                        </div>
+
+                        <small>{{ item.total }} detection records</small>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="crop-total">
+                <span>Total reports</span>
+                <strong>{{ dashboard.total }}</strong>
+            </div>
+
+        {% else %}
+
+            <p class="muted-copy">
+                No crop detection records available yet.
+            </p>
+
+        {% endif %}
+
+    </article>
+
+    <article class="panel crop-stats-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="step-label">HEALTH OVERVIEW</span>
+                <h2>Detection summary</h2>
+            </div>
+        </div>
+
+        <p class="muted-copy">
+            Actual prediction status from the database
+        </p>
+
+        <div class="crop-stat-row">
+            <span>✓</span>
+            <div>
+                <div class="crop-stat-label">
+                    <strong>Healthy</strong>
+                    <small>{{ dashboard.healthy }}</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="crop-stat-row">
+            <span>!</span>
+            <div>
+                <div class="crop-stat-label">
+                    <strong>Disease detected</strong>
+                    <small>{{ dashboard.disease_detected }}</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="crop-total">
+            <span>Total analyzed</span>
+            <strong>{{ dashboard.total }}</strong>
+        </div>
+
+    </article>
+
+</section>
+
+<section class="panel tehsil-table-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="step-label">DATABASE RECORDS</span>
+            <h2>Recent detections</h2>
+        </div>
+
+        <span class="demo-badge">LATEST 10</span>
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>CROP</th>
+                    <th>DISEASE / RESULT</th>
+                    <th>CONFIDENCE</th>
+                    <th>STATUS</th>
+                    <th>DATE</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in dashboard.recent %}
+
+                    <tr>
+                        <td>{{ record.id }}</td>
+
+                        <td>{{ record.crop|title }}</td>
+
+                        <td>{{ record.disease|title }}</td>
+
+                        <td>
+                            <strong>{{ "%.2f"|format(record.confidence) }}%</strong>
+                        </td>
+
+                        <td>{{ record.status }}</td>
+
+                        <td>{{ record.detected_at }}</td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="6">
+                            No detection records available yet.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="table-footnote">
+        Dashboard statistics are generated from actual AI detection records.
+    </p>
+
+</section>
+
+{% endblock %}

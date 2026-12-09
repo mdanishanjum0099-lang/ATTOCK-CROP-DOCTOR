@@ -1,0 +1,176 @@
+
+{% extends "base.html" %}
+{% block title %}Disease Detection | Attock Crop Doctor{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+  <div>
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      CROP HEALTH CHECK
+    </div>
+    <h1>Take a closer look.</h1>
+    <p>Choose a crop and upload a clear photo of its leaf to get started.</p>
+  </div>
+  <span class="status-pill">
+    <span></span> AI analysis available
+  </span>
+</section>
+
+<section class="content-layout detection-layout">
+
+  <div class="panel upload-panel">
+
+    <div class="panel-heading">
+      <div>
+        <span class="step-label">STEP 01</span>
+        <h2>Upload a leaf image</h2>
+      </div>
+      <span class="panel-icon">↑</span>
+    </div>
+
+    <input
+      class="visually-hidden"
+      type="file"
+      id="leaf-image"
+      name="image"
+      accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+    >
+
+    <label class="drop-zone" for="leaf-image" id="drop-zone" tabindex="0">
+
+      <img
+        class="image-preview"
+        id="image-preview"
+        alt="Selected leaf preview"
+        hidden
+      >
+
+      <span class="upload-placeholder" id="upload-placeholder">
+        <span class="upload-icon">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 21V5m0 0-6 6m6-6 6 6M5 19v7h22v-7" />
+          </svg>
+        </span>
+
+        <strong>Drop your leaf photo here</strong>
+        <span>or <u>browse files</u> from your device</span>
+        <small>JPG, PNG or WEBP · Maximum size 5 MB</small>
+      </span>
+
+      <span class="change-image" id="change-image" hidden>
+        Choose a different image
+      </span>
+
+    </label>
+
+    <p class="field-error" id="image-error" role="alert"></p>
+
+    <div class="form-field crop-select">
+      <label for="crop-select">What crop are you checking?</label>
+
+      <select id="crop-select" name="crop" required>
+        <option value="">Select a crop</option>
+        <option value="wheat">Wheat</option>
+        <option value="maize">Maize</option>
+        <option value="groundnut">Groundnut</option>
+      </select>
+    </div>
+
+    <button
+      class="button button-primary button-wide"
+      id="analyze-button"
+      type="button"
+    >
+      Analyze image <span>↗</span>
+    </button>
+
+    <p class="disclaimer" id="analysis-message">
+      Upload a clear leaf image to receive an AI-based prediction.
+    </p>
+
+    <!-- AI Prediction Result -->
+    <section id="result-panel" class="panel" hidden aria-live="polite">
+
+      <span class="eyebrow">AI ANALYSIS RESULT</span>
+
+      <h2 id="result-disease">Disease result</h2>
+
+      <p id="result-crop"></p>
+
+      <div>
+        <strong>Status:</strong>
+        <span id="result-status"></span>
+      </div>
+
+      <div>
+        <strong>Model confidence:</strong>
+        <span id="result-confidence"></span>
+      </div>
+
+      <p id="result-warning" class="disclaimer"></p>
+
+      <!-- AI Disease Advisory -->
+      <div id="result-advisory" class="result-advisory">
+
+        <!-- JavaScript will display:
+             Symptoms
+             Treatment Guidance
+             Prevention
+        -->
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <aside class="panel tips-panel">
+
+    <span class="eyebrow">A GOOD PHOTO HELPS</span>
+    <h2>For a clearer look</h2>
+
+    <ul class="tip-list">
+
+      <li>
+        <span>01</span>
+        <div>
+          <strong>Choose a healthy view</strong>
+          <p>Keep the leaf flat and visible in the frame.</p>
+        </div>
+      </li>
+
+      <li>
+        <span>02</span>
+        <div>
+          <strong>Use natural light</strong>
+          <p>Avoid deep shadows and strong glare.</p>
+        </div>
+      </li>
+
+      <li>
+        <span>03</span>
+        <div>
+          <strong>Keep it in focus</strong>
+          <p>Move close enough to show leaf details.</p>
+        </div>
+      </li>
+
+    </ul>
+
+    <div class="help-note">
+      <span>✦</span>
+      <p>
+        <strong>Privacy note</strong><br>
+        Your image is processed for analysis and is not permanently saved by this prediction endpoint.
+      </p>
+    </div>
+
+  </aside>
+
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+{% endblock %}

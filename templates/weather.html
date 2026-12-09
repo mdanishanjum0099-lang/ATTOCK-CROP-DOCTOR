@@ -1,0 +1,360 @@
+
+{% extends "base.html" %}
+
+{% block title %}Weather & Risk | Attock Crop Doctor{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <div>
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            FIELD CONDITIONS
+        </div>
+
+        <h1>Weather &amp; disease risk.</h1>
+
+        <p>
+            Live weather conditions and upcoming forecast
+            for Attock District.
+        </p>
+    </div>
+
+    <span class="demo-badge">LIVE WEATHER</span>
+</section>
+
+
+{% if weather.success %}
+
+<!-- ==========================================
+     CURRENT WEATHER OVERVIEW
+========================================== -->
+
+<section class="weather-overview">
+
+    <!-- Current Weather -->
+    <article class="weather-main panel">
+
+        <div class="weather-location">
+            <span>⌖</span>
+            ATTOCK DISTRICT
+            <small>LIVE CONDITIONS</small>
+        </div>
+
+        <div class="weather-current">
+
+            <div>
+                <span class="weather-icon">☀</span>
+
+                <span class="weather-temp">
+                    {{ weather.temperature }}
+                </span>
+
+                <span class="weather-unit">°C</span>
+            </div>
+
+            <div class="weather-condition">
+                {{ weather.condition }}
+
+                <small>
+                    Updated: {{ weather.time }}
+                </small>
+            </div>
+
+        </div>
+
+        <div class="weather-meta">
+
+            <span>
+                Feels like
+                <strong>{{ weather.feels_like }}°C</strong>
+            </span>
+
+            <span>
+                Humidity
+                <strong>{{ weather.humidity }}%</strong>
+            </span>
+
+            <span>
+                Wind
+                <strong>{{ weather.wind_speed }} km/h</strong>
+            </span>
+
+        </div>
+
+    </article>
+
+
+    <!-- Current Precipitation -->
+    <article class="weather-stat panel">
+
+        <span class="metric-icon rain-icon">☂</span>
+
+        <span class="metric-label">
+            PRECIPITATION
+        </span>
+
+        <strong>
+            {{ weather.rainfall }}
+            <small>mm</small>
+        </strong>
+
+        <span class="metric-caption">
+            Current precipitation
+        </span>
+
+    </article>
+
+
+    <!-- Temperature -->
+    <article class="weather-stat panel">
+
+        <span class="metric-icon temp-icon">♨</span>
+
+        <span class="metric-label">
+            TEMPERATURE
+        </span>
+
+        <strong>
+            {{ weather.temperature }}
+            <small>°C</small>
+        </strong>
+
+        <span class="metric-caption">
+            Current air temperature
+        </span>
+
+    </article>
+
+</section>
+
+
+<!-- ==========================================
+     THREE DAY WEATHER FORECAST
+========================================== -->
+
+<section class="panel risk-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <span class="step-label">
+                WEATHER FORECAST
+            </span>
+
+            <h2>Upcoming three-day outlook</h2>
+        </div>
+
+        <span class="metric-label">
+            LIVE DATA
+        </span>
+
+    </div>
+
+    <p class="muted-copy">
+        Expected temperatures and maximum daily precipitation
+        probability for Attock.
+    </p>
+
+
+    <div class="risk-list">
+
+        {% for day in weather.forecast %}
+
+        <div class="risk-row">
+
+            <span class="crop-mini">☀</span>
+
+            <strong>{{ day.date }}</strong>
+
+            <span class="risk-track">
+                <i style="width: {{ day.rain_probability or 0 }}%"></i>
+            </span>
+
+            <span class="risk-moderate">
+                {{ day.rain_probability if day.rain_probability is not none else "N/A" }}%
+            </span>
+
+            <span>
+                {{ day.min_temp }}° /
+                {{ day.max_temp }}°C
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="risk-footnote">
+        Rain probability is a weather forecast, not a crop
+        disease probability.
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     CROP-SPECIFIC WEATHER ADVISORY
+========================================== -->
+
+<section class="panel risk-panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <span class="step-label">
+                FARMING GUIDANCE
+            </span>
+
+            <h2>Crop-specific weather advisory</h2>
+        </div>
+
+        <span class="metric-label">
+            WEATHER BASED
+        </span>
+
+    </div>
+
+    <p class="muted-copy">
+        Farming recommendations for wheat, maize and groundnut
+        based on the upcoming rainfall forecast.
+    </p>
+
+
+    {% if crop_advisories %}
+
+    <div class="risk-list">
+
+        {% for item in crop_advisories %}
+
+        <div class="risk-row" style="display: block; padding: 18px;">
+
+            <!-- Crop Name and Advisory Title -->
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+
+                <strong>{{ item.crop }}</strong>
+
+                <span class="risk-moderate">
+                    {{ item.title }}
+                </span>
+
+            </div>
+
+
+            <!-- Advisory Message -->
+            <p style="margin-top: 12px;">
+                {{ item.message }}
+            </p>
+
+
+            <!-- Rainfall Probability Information -->
+            <div style="margin-top: 16px; padding: 14px; border-radius: 10px; background: rgba(128, 128, 128, 0.08);">
+
+                <div class="metric-label">
+                    MAXIMUM RAIN PROBABILITY
+                </div>
+
+                <strong style="font-size: 24px;">
+                    {{ item.rain_probability }}%
+                </strong>
+
+                <p class="muted-copy" style="margin-top: 6px;">
+                    Highest probability date:
+                    <strong>{{ item.rain_probability_date }}</strong>
+                </p>
+
+                <p class="muted-copy" style="margin-top: 4px;">
+                    Forecast period:
+                    {{ item.forecast_start }}
+                    to
+                    {{ item.forecast_end }}
+                </p>
+
+            </div>
+
+
+            <!-- Farming Recommendations -->
+            <h4 style="margin-top: 16px;">
+                Recommended Actions
+            </h4>
+
+            <ul style="margin-top: 12px; padding-left: 22px;">
+
+                {% for tip in item.tips %}
+
+                <li style="margin-bottom: 7px;">
+                    {{ tip }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <p class="muted-copy">
+        Crop weather advisories are currently unavailable.
+        Please try again later.
+    </p>
+
+    {% endif %}
+
+
+    <div class="risk-footnote">
+        These recommendations are based on forecast rainfall
+        probability. They are general farming guidance, not
+        AI disease predictions or confirmed disease-risk assessments.
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     WEATHER INFORMATION NOTICE
+========================================== -->
+
+<section class="sample-notice">
+
+    <span>ⓘ</span>
+
+    <p>
+        <strong>Weather information:</strong>
+        These values come from the Open-Meteo weather service.
+        Weather conditions alone do not confirm crop disease.
+        Use the AI Disease Detection feature to analyze leaf images.
+    </p>
+
+</section>
+
+
+{% else %}
+
+<!-- ==========================================
+     WEATHER API ERROR
+========================================== -->
+
+<section class="sample-notice">
+
+    <span>ⓘ</span>
+
+    <p>
+        <strong>Weather service unavailable.</strong>
+
+        {{ weather.error }}
+
+        Please check your internet connection and try again.
+    </p>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

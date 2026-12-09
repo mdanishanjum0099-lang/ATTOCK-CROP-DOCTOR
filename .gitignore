@@ -1,0 +1,12 @@
+.venv_tf/
+__pycache__/
+*.py[cod]
+database/
+dataset/
+uploads/*
+!uploads/.gitkeep
+.env
+.env.*
+app_backup.py
+app_weather_backup.py
+templates/weather_backup.html

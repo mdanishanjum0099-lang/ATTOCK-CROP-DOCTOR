@@ -1,0 +1,5 @@
+
+Flask>=3.0,<4.0
+tensorflow==2.21.0
+Pillow>=13.0,<14.0
+numpy>=2.0,<2.5
