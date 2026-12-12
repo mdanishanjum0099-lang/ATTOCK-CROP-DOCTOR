@@ -6,7 +6,7 @@
     <div class="eyebrow"><span class="eyebrow-dot"></span> FOR THE FIELDS OF ATTOCK</div>
     <h1>Healthier crops.<br><span>Stronger harvests.</span></h1>
     <p class="hero-tagline">Smart Crop Disease Detection for Farmers.</p>
-    <p class="hero-description">A simpler way to understand what your crops need. Get ready to explore crop health guidance designed with Attock's farming communities in mind.</p>
+    <p class="hero-description">A simpler way to understand what your crops need. Upload a leaf photo to get a quick disease estimate and practical guidance, designed with Attock's farming communities in mind.</p>
     <div class="hero-actions">
       <a class="button button-primary" href="{{ url_for('detection') }}">Explore disease detection <span aria-hidden="true">↗</span></a>
       <a class="text-link" href="{{ url_for('advisory') }}">Explore crop care <span aria-hidden="true">→</span></a>
@@ -52,13 +52,13 @@
 <section class="section features-section">
   <div class="section-heading">
     <div><div class="eyebrow">A GROWER-FIRST APPROACH</div><h2>Crop care that <span>makes sense.</span></h2></div>
-    <p>We're building a practical digital companion for healthier, more informed farming.</p>
+    <p>A practical digital companion for healthier, more informed farming.</p>
   </div>
   <div class="feature-grid">
-    <article class="feature-card"><span class="feature-icon icon-green">◎</span><span class="feature-index">01</span><h3>AI-assisted detection</h3><p>Designed for leaf image checks. Model-powered analysis is planned for a future stage.</p><a href="{{ url_for('detection') }}">Explore the upload screen <b>→</b></a></article>
-    <article class="feature-card"><span class="feature-icon icon-yellow">文</span><span class="feature-index">02</span><h3>Clear Urdu advisory</h3><p>Simple, accessible crop guidance with symptoms, treatment and prevention in mind.</p><a href="{{ url_for('advisory') }}">View sample advisory <b>→</b></a></article>
-    <article class="feature-card"><span class="feature-icon icon-sage">⌁</span><span class="feature-index">03</span><h3>Local disease monitoring</h3><p>A foundation for understanding crop concerns across Attock's tehsils over time.</p><a href="{{ url_for('dashboard') }}">View demo dashboard <b>→</b></a></article>
+    <article class="feature-card"><span class="feature-icon icon-green">◎</span><span class="feature-index">01</span><h3>AI-assisted detection</h3><p>Upload a leaf photo and a crop-specific AI model estimates the disease.</p><a href="{{ url_for('detection') }}">Check a leaf <b>→</b></a></article>
+    <article class="feature-card"><span class="feature-icon icon-yellow">文</span><span class="feature-index">02</span><h3>Clear crop advisory</h3><p>Simple, accessible crop guidance with symptoms, treatment and prevention in mind.</p><a href="{{ url_for('advisory') }}">View advisory <b>→</b></a></article>
+    <article class="feature-card"><span class="feature-icon icon-sage">⌁</span><span class="feature-index">03</span><h3>Local disease monitoring</h3><p>Review saved detections and farmer reports from Attock's tehsils.</p><a href="{{ url_for('dashboard') }}">View dashboard <b>→</b></a></article>
   </div>
 </section>
-<section class="closing-banner"><div><span class="eyebrow">YOUR NEXT STEP</span><h2>Give your crops a closer look.</h2><p>Begin with a leaf image. Disease analysis is not enabled in this prototype.</p></div><a class="button button-light" href="{{ url_for('detection') }}">Go to detection <span>↗</span></a></section>
+<section class="closing-banner"><div><span class="eyebrow">YOUR NEXT STEP</span><h2>Give your crops a closer look.</h2><p>Begin with a leaf image. Results are estimates, so confirm them with an agricultural expert.</p></div><a class="button button-light" href="{{ url_for('detection') }}">Go to detection <span>↗</span></a></section>
 {% endblock %}

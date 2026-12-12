@@ -13,6 +13,7 @@ Final project for the Artificial Intelligence course, BSCS-F24B, Air University 
 - [Workflow diagrams](docs/diagrams/)
 - [Demo screenshots](docs/screenshots/)
 - [UI and repository showcase (DOCX)](docs/screenshots/Attock_Crop_Doctor_UI_Showcase.docx)
+- [Watch the screen recording](screen-recording.mp4)
 
 ## Algorithm
 
