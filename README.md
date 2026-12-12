@@ -6,6 +6,22 @@ Final project for the Artificial Intelligence course, BSCS-F24B, Air University 
 
 > Predictions are estimates for first-pass screening. Confirm any diagnosis with an agricultural expert.
 
+## Project links
+
+- [Project report (PDF)](docs/report/Attock_Crop_Doctor_Report.pdf)
+- [Presentation slides (PPTX)](docs/slides/Attock_Crop_Doctor_Slides.pptx)
+- [Workflow diagrams](docs/diagrams/)
+- [Demo screenshots](docs/screenshots/)
+- [UI and repository showcase (DOCX)](docs/screenshots/Attock_Crop_Doctor_UI_Showcase.docx)
+
+## Algorithm
+
+Convolutional Neural Network (CNN) using transfer learning from MobileNetV2 (ImageNet weights, frozen base), with one model per crop.
+
+- **Maize and wheat:** flip, rotation and zoom augmentation, then pooling, dropout 0.3 and a softmax layer.
+- **Groundnut:** pooling, dropout 0.3, a 128-unit dense layer, dropout 0.2 and a softmax layer.
+- **Training:** Adam (learning rate 0.001), batch size 32, 15 epochs.
+
 ## Features
 
 - Disease detection with a separate MobileNetV2 model for each crop
@@ -35,6 +51,26 @@ python app.py
 
 Open http://127.0.0.1:5000. Detection runs offline; the weather page needs internet.
 
+## How to use
+
+1. Open **Detect disease**.
+2. Upload a leaf photo (JPG, PNG or WEBP, up to 5 MB).
+3. Select the matching crop and press **Analyze image**.
+4. Read the predicted class, confidence and advisory.
+
+The **Advisory**, **Weather & risk**, **Case reports** and **Dashboard** pages are available from the top menu.
+
+## Example inputs and outputs
+
+| Input | Output |
+|---|---|
+| Groundnut leaf photo, crop: Groundnut | Groundnut Alternaria Leaf Spot, 99.61% confidence, Disease Detected |
+| Maize leaf photo, crop: Maize | Maize Common Rust, 99.99% confidence, Disease Detected |
+| Wheat leaf photo, crop: Wheat | Healthy Wheat Leaf, 98.25% confidence, Healthy |
+| No image selected | "Choose a leaf image before continuing." |
+
+![Maize result](docs/screenshots/10_result_maize.png)
+
 ## Project structure
 
 ```
@@ -44,6 +80,8 @@ advisory_data.py     Advisory text
 database_manager.py  SQLite storage
 models/              Keras models and class names
 templates/, static/  Web pages, CSS, JavaScript
+notebooks/           Colab training notebooks
+docs/                Report, slides, diagrams, screenshots
 ```
 
 ## Datasets
@@ -51,6 +89,8 @@ templates/, static/  Web pages, CSS, JavaScript
 - [Corn or Maize Leaf Disease Dataset](https://www.kaggle.com/datasets/smaranjitghose/corn-or-maize-leaf-disease-dataset)
 - [Wheat Leaf Dataset](https://www.kaggle.com/datasets/olyadgetch/wheat-leaf-dataset)
 - [Groundnut Leaf Disease Full Dataset](https://www.kaggle.com/datasets/sudippramanik260401/groundnut-leaf-disease-full-dataset-compressed)
+
+To retrain, download a dataset, arrange it into `train`, `validation` and `test` folders with one subfolder per class, and run the matching notebook in `notebooks/` on Google Colab (update the dataset path in the notebook).
 
 ## Limitations
 
